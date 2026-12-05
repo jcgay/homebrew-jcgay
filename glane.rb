@@ -5,12 +5,12 @@
 class Glane < Formula
   desc "Full-text and semantic search over your saved tech-watch posts"
   homepage "https://github.com/jcgay/glane"
-  version "1.4.0"
+  version "1.4.1"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/jcgay/glane/releases/download/v1.4.0/glane_1.4.0_darwin_amd64.tar.gz"
-      sha256 "f2426b40326fac93c0bf4b33ea9d5d29e6897926877ba4f8bc6e7bbe31b231f7"
+      url "https://github.com/jcgay/glane/releases/download/v1.4.1/glane_1.4.1_darwin_amd64.tar.gz"
+      sha256 "682aa0888974e8fffdaa6bcdf3da3f2a5782af82c175c278b776fef6810a8dcd"
 
       define_method(:install) do
         bin.install "glane"
@@ -18,8 +18,8 @@ class Glane < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/jcgay/glane/releases/download/v1.4.0/glane_1.4.0_darwin_arm64.tar.gz"
-      sha256 "7d1fcda8f3f6d0cbd83fca1285a9a8f99d56c4b95e29431afbbc831a1bb65b3d"
+      url "https://github.com/jcgay/glane/releases/download/v1.4.1/glane_1.4.1_darwin_arm64.tar.gz"
+      sha256 "43178df17ab8502efe01793413f8507ebe6076220bb0f07d59426d2b4f394021"
 
       define_method(:install) do
         bin.install "glane"
@@ -30,16 +30,16 @@ class Glane < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/jcgay/glane/releases/download/v1.4.0/glane_1.4.0_linux_amd64.tar.gz"
-      sha256 "a447ae0fcf703d000cf49186f6107e41ad951786d69c0284c70715ce1703b8a5"
+      url "https://github.com/jcgay/glane/releases/download/v1.4.1/glane_1.4.1_linux_amd64.tar.gz"
+      sha256 "070edd292bcf76c2b2e2f9ddcea76f4a8fdaad01ab3704b8436c500b22559b5f"
       define_method(:install) do
         bin.install "glane"
         fish_completion.install "completions/glane.fish"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/jcgay/glane/releases/download/v1.4.0/glane_1.4.0_linux_arm64.tar.gz"
-      sha256 "89b7cfe4a2f983fe305508459f6473765e4d2fbc97cbf96c4a9961efc72650f9"
+      url "https://github.com/jcgay/glane/releases/download/v1.4.1/glane_1.4.1_linux_arm64.tar.gz"
+      sha256 "6c1a7b0f6b8586296974985e22bc25fefdd6ba664bc1e8497205a3c60040023b"
       define_method(:install) do
         bin.install "glane"
         fish_completion.install "completions/glane.fish"
