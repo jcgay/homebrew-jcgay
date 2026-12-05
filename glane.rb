@@ -5,12 +5,12 @@
 class Glane < Formula
   desc "Full-text and semantic search over your saved tech-watch posts"
   homepage "https://github.com/jcgay/glane"
-  version "1.3.0"
+  version "1.4.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/jcgay/glane/releases/download/v1.3.0/glane_1.3.0_darwin_amd64.tar.gz"
-      sha256 "3a016a1880da6903459776da5050bb0bb5f155a472f6e0c2ee0fde3c7034016f"
+      url "https://github.com/jcgay/glane/releases/download/v1.4.0/glane_1.4.0_darwin_amd64.tar.gz"
+      sha256 "f2426b40326fac93c0bf4b33ea9d5d29e6897926877ba4f8bc6e7bbe31b231f7"
 
       define_method(:install) do
         bin.install "glane"
@@ -18,8 +18,8 @@ class Glane < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/jcgay/glane/releases/download/v1.3.0/glane_1.3.0_darwin_arm64.tar.gz"
-      sha256 "027d19ed76c14570a2dc9a103e7e0d6e113598003a5eb406a80b50b275b3e8a9"
+      url "https://github.com/jcgay/glane/releases/download/v1.4.0/glane_1.4.0_darwin_arm64.tar.gz"
+      sha256 "7d1fcda8f3f6d0cbd83fca1285a9a8f99d56c4b95e29431afbbc831a1bb65b3d"
 
       define_method(:install) do
         bin.install "glane"
@@ -30,16 +30,16 @@ class Glane < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/jcgay/glane/releases/download/v1.3.0/glane_1.3.0_linux_amd64.tar.gz"
-      sha256 "85a2b95ea2e13250b6a18d92733c776950eb633135d1a6f5b91f951ec8c9aa3a"
+      url "https://github.com/jcgay/glane/releases/download/v1.4.0/glane_1.4.0_linux_amd64.tar.gz"
+      sha256 "a447ae0fcf703d000cf49186f6107e41ad951786d69c0284c70715ce1703b8a5"
       define_method(:install) do
         bin.install "glane"
         fish_completion.install "completions/glane.fish"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/jcgay/glane/releases/download/v1.3.0/glane_1.3.0_linux_arm64.tar.gz"
-      sha256 "6ac6bf34eb37524930f6c0b44734ffe95b41466c2689e97f862110d7d247744a"
+      url "https://github.com/jcgay/glane/releases/download/v1.4.0/glane_1.4.0_linux_arm64.tar.gz"
+      sha256 "89b7cfe4a2f983fe305508459f6473765e4d2fbc97cbf96c4a9961efc72650f9"
       define_method(:install) do
         bin.install "glane"
         fish_completion.install "completions/glane.fish"
@@ -49,6 +49,8 @@ class Glane < Formula
 
   def caveats
     <<~EOS
+      Desktop app (Dock / app launcher): glane app --install
+
       To let Claude Code search your tech-watch, register the plugin:
         claude plugin marketplace add jcgay/glane
         claude plugin install glane@glane
